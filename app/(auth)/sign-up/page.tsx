@@ -16,7 +16,6 @@ export default function SignUpPage() {
   const [loading, setLoading] = useState(false);
   const [role, setRole] = useState<string>("");
   const router = useRouter();
-  const supabase = createClient();
 
   const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,6 +24,9 @@ export default function SignUpPage() {
       return;
     }
     setLoading(true);
+
+    // ✅ Create the client INSIDE the submit handler
+    const supabase = createClient();
 
     const formData = new FormData(e.currentTarget);
     const email = formData.get("email") as string;
@@ -37,12 +39,7 @@ export default function SignUpPage() {
       email,
       password,
       options: {
-        data: {
-          role,
-          full_name: fullName,
-          phone,
-          location,
-        },
+        data: { role, full_name: fullName, phone, location },
       },
     });
 
@@ -56,6 +53,8 @@ export default function SignUpPage() {
     router.push("/dashboard");
     router.refresh();
   };
+
+  // ... rest of your return JSX stays exactly the same
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 p-4">
