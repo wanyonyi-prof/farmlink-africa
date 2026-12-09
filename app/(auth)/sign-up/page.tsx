@@ -39,7 +39,12 @@ export default function SignUpPage() {
       email,
       password,
       options: {
-        data: { role, full_name: fullName, phone, location },
+        data: {
+          role,
+          full_name: fullName,
+          phone,
+          location,
+        },
       },
     });
 
@@ -53,8 +58,6 @@ export default function SignUpPage() {
     router.push("/dashboard");
     router.refresh();
   };
-
-  // ... rest of your return JSX stays exactly the same
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 p-4">
