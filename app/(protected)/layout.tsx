@@ -1,8 +1,15 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { Navbar } from "./navbar";
+import { Navbar } from "@/components/shared/navbar";
 
-export async function AppLayout({ children }: { children: React.ReactNode }) {
+// ✅ THIS LINE FIXES THE VERCEL PRERENDER ERROR FOR ALL PAGES INSIDE
+export const dynamic = "force-dynamic";
+
+export default async function ProtectedLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 

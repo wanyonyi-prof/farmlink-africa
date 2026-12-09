@@ -1,4 +1,5 @@
 export const dynamic = "force-dynamic";
+
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { FarmerDashboard } from "@/components/dashboard/farmer-dashboard";
@@ -22,7 +23,6 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Page Header */}
       <div>
         <h1 className="font-heading text-3xl font-bold text-forest-900 capitalize">
           {role.replace("_", " ")} Dashboard
@@ -32,7 +32,6 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      {/* Render specific dashboard based on role */}
       {role === "farmer" && <FarmerDashboard userId={user.id} />}
       {role === "buyer" && <BuyerDashboard userId={user.id} />}
       {role === "transporter" && <TransporterDashboard userId={user.id} />}
