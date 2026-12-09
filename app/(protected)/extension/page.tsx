@@ -1,5 +1,3 @@
-export const dynamic = "force-dynamic";
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bug, Leaf, Droplets, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";

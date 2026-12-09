@@ -2,9 +2,6 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { Navbar } from "@/components/shared/navbar";
 
-// ✅ THIS LINE FIXES THE VERCEL PRERENDER ERROR FOR ALL PAGES INSIDE
-export const dynamic = "force-dynamic";
-
 export default async function ProtectedLayout({
   children,
 }: {

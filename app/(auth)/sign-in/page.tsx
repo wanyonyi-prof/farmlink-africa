@@ -15,11 +15,13 @@ export default function SignInPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
+  // ✅ NO supabase client here!
+
   const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
 
-    // ✅ Create the client INSIDE the submit handler
+    // ✅ Create the client INSIDE the handler
     const supabase = createClient();
 
     const formData = new FormData(e.currentTarget);
@@ -42,6 +44,7 @@ export default function SignInPage() {
     router.refresh();
   };
 
+  // ... rest of your return JSX
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 p-4">
       <Card className="w-full max-w-md shadow-lg border-muted">
